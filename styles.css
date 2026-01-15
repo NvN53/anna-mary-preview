@@ -70,6 +70,11 @@ header {
     z-index: 1000;
 }
 
+/* Add padding to body to account for fixed header */
+body {
+    padding-top: 80px; /* Height of the header */
+}
+
 header .container {
     display: flex;
     justify-content: space-between;
@@ -108,10 +113,10 @@ nav ul li a:hover {
 }
 
 .mobile-menu-toggle span {
-    width: 25px;
-    height: 3px;
+    width: 20px;
+    height: 2px;
     background: #800000;
-    margin: 3px 0;
+    margin: 2px 0;
     transition: 0.3s;
 }
 
@@ -124,6 +129,7 @@ nav ul li a:hover {
     text-align: center;
     color: #800000;
     margin-top: 0;
+    padding-top: 20px; /* Additional padding to account for header */
 }
 
 .hero-content h1 {
@@ -480,20 +486,31 @@ footer p {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    /* Reduce header height on mobile */
+    header .container {
+        padding: 0.8rem 20px;
+        align-items: flex-start; /* Align items to top */
+    }
+    
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+    
     .mobile-menu-toggle {
         display: flex;
+        margin-top: 10px; /* Move menu button down from previous position */
     }
     
     nav ul {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 60px;
         left: 0;
         right: 0;
         background: #fffdf8;
         flex-direction: column;
         align-items: center;
-        padding: 2rem;
+        padding: 1.5rem;
         box-shadow: 0 10px 10px rgba(0,0,0,0.1);
     }
     
@@ -532,9 +549,23 @@ footer p {
 }
 
 @media (max-width: 480px) {
+    /* Further reduce header height on small screens */
+    header .container {
+        padding: 0.6rem 15px;
+        align-items: flex-start; /* Align items to top */
+    }
+    
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .mobile-menu-toggle {
+        margin-top: 8px; /* Move menu button down from previous position on small screens */
+    }
+    
     .hero {
         height: auto;
-        padding: 4rem 0;
+        padding: 3rem 0;
     }
     
     .hero-content h1 {
